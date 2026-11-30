@@ -1,24 +1,47 @@
-import { colors } from "@/theme/tokens"
+import { useEffect, useMemo, useState } from "react"
 import { Box, Stack, Typography } from "@mui/material"
+import { colors } from "@/theme/tokens"
+import { API_BASE } from "@/api/authed-fetch"
 
 interface Props {
     title: string
     coverUrl?: string | null
+    /** Id da publicação, usado para montar a URL do proxy de capa same-origin. */
+    publicationId?: string | number | null
     variant?: 'thumb' | 'full'
 }
 
-export default function PublicationCover({ title, coverUrl, variant = 'thumb' }: Props) {
+export default function PublicationCover({ title, coverUrl, publicationId, variant = 'thumb' }: Props) {
     const box = variant === 'full'
         ? { width: '100%', aspectRatio: '2 / 3' as const }
         : { width: 86, height: 128, flexShrink: 0 }
 
-    if (coverUrl) {
+    // Cadeia de fallback da capa, nesta ordem:
+    //   1) URL crua da fonte (Gutenberg), como já vinha do catálogo;
+    //   2) proxy de capa same-origin do backend (/api/publications/{id}/cover),
+    //      que serve a imagem pela própria origem, com cache e retry;
+    //   3) placeholder genérico (quando as duas falham, ex.: fonte fora do ar).
+    const sources = useMemo(() => {
+        const list: string[] = []
+        if (coverUrl) list.push(coverUrl)
+        if (publicationId != null) list.push(`${API_BASE}/api/publications/${publicationId}/cover`)
+        return list
+    }, [coverUrl, publicationId])
+
+    // Começa no primeiro candidato; cada erro de carregamento avança para o próximo.
+    const [index, setIndex] = useState(0)
+    useEffect(() => { setIndex(0) }, [coverUrl, publicationId])
+
+    const src = sources[index]
+
+    if (src) {
         return (
             <Box
                 component="img"
-                src={coverUrl}
+                src={src}
                 alt=""
                 loading="lazy"
+                onError={() => setIndex((i) => i + 1)}
                 sx={{ ...box, objectFit: 'cover', borderRadius: 0.5, display: 'block' }}
             />
         )

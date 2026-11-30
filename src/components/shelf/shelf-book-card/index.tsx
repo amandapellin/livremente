@@ -37,7 +37,7 @@ export default function ShelfBookCard({ item, onSelectStatus, onRemove }: Props)
 		<Card variant="outlined" sx={{ borderRadius: radii.card, p: 2, height: '100%' }}>
 			<Stack sx={{ gap: 1, height: '100%' }}>
 				<Box sx={{ alignSelf: 'center', width: '60%', maxWidth: 160 }}>
-					<PublicationCover title={pub.title} coverUrl={pub.coverUrl} variant="full" />
+					<PublicationCover title={pub.title} coverUrl={pub.coverUrl} publicationId={pub.id} variant="full" />
 				</Box>
 
 				<Typography variant="h6" component="h3" sx={{ lineHeight: 1.2 }}>
