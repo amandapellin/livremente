@@ -23,7 +23,7 @@ export default function PublicationCard({ publication, onAddToShelf, inShelf }: 
 
     return (
         <Paper variant="section" sx={{ p: 2, display: 'flex', gap: 2, alignItems: 'stretch'}}>
-            <PublicationCover title={publication.title} coverUrl={publication.coverUrl} />
+            <PublicationCover title={publication.title} coverUrl={publication.coverUrl} publicationId={publication.id} />
             <Stack sx={{ gap: 0.5, flex: 1, minWidth: 0 }}>
                 <Stack direction="row" sx={{ gap: 1, alignItems: 'center', flexWrap: 'wrap' }}>
                     <TypeBadge type={publication.type} format={publication.format}/>
