@@ -30,7 +30,7 @@ export default function PublicationHeader({ publication, onSelectStatus, onReadN
 			}}
 		>
 			<Box sx={{ width: { xs: 160, sm: 180 }, flexShrink: 0 }}>
-				<PublicationCover title={publication.title} coverUrl={publication.coverUrl} variant="full"/>
+				<PublicationCover title={publication.title} coverUrl={publication.coverUrl} publicationId={publication.id} variant="full"/>
 			</Box>
 			<Stack sx={{ gap: 2, flex: 1, minWidth: 0 }}>
 				<Stack sx={{ gap: 0.5 }}>

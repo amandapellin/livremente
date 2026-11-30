@@ -18,7 +18,7 @@ export default function PublicationGridCard({ publication }: Props) {
                 to={`/obra/${publication.id}`}
                 sx={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'stretch', p: 1.5, gap: 1 }}
             >
-                <PublicationCover title={publication.title} coverUrl={publication.coverUrl} variant="full" />
+                <PublicationCover title={publication.title} coverUrl={publication.coverUrl} publicationId={publication.id} variant="full" />
                 <Box sx={{ alignSelf: 'flex-start' }}>
                     <TypeBadge type={publication.type} format={publication.format} />
                 </Box>
