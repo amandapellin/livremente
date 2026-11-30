@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react"
+import { useMemo, useState } from "react"
 import { Box, Stack, Typography } from "@mui/material"
 import { colors } from "@/theme/tokens"
 import { API_BASE } from "@/api/authed-fetch"
@@ -30,7 +30,16 @@ export default function PublicationCover({ title, coverUrl, publicationId, varia
 
     // Começa no primeiro candidato; cada erro de carregamento avança para o próximo.
     const [index, setIndex] = useState(0)
-    useEffect(() => { setIndex(0) }, [coverUrl, publicationId])
+
+    // Reinicia a cadeia quando a publicação muda, ajustando o estado durante o
+    // render (padrão recomendado pelo React) em vez de um efeito, para não
+    // disparar renders em cascata.
+    const key = `${coverUrl ?? ''}|${publicationId ?? ''}`
+    const [prevKey, setPrevKey] = useState(key)
+    if (prevKey !== key) {
+        setPrevKey(key)
+        setIndex(0)
+    }
 
     const src = sources[index]
 
