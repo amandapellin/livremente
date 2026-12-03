@@ -4,13 +4,30 @@
     "exclude": [
       "/assets/*",
       "/fonts/*",
-      "/*.{css,js,json,txt,xml,ico,png,jpg,jpeg,gif,svg,webp,woff,woff2,ttf,eot,epub,pdf}"
+      "/*.css",
+      "/*.js",
+      "/*.mjs",
+      "/*.json",
+      "/*.ico",
+      "/*.png",
+      "/*.jpg",
+      "/*.jpeg",
+      "/*.gif",
+      "/*.svg",
+      "/*.webp",
+      "/*.woff",
+      "/*.woff2",
+      "/*.ttf",
+      "/*.eot",
+      "/*.txt",
+      "/*.xml",
+      "/*.pdf",
+      "/*.epub"
     ]
   },
-  "responseOverrides": {
-    "404": {
-      "rewrite": "/index.html",
-      "statusCode": 200
-    }
+  "mimeTypes": {
+    ".js": "text/javascript",
+    ".mjs": "text/javascript",
+    ".css": "text/css"
   }
 }
